@@ -79,17 +79,17 @@ The initial unprocessed data is stored in the UPPMAX project directory with all 
 # Time plan
 _Table 4: Initial timetable for the tasks performed in the project (as of 29/03/23)_
 | Week       | Task                                              | Deadline          |
-|------------|---------------------------------------------------|------------------|
-| 23/3       | Seminar                                           |                  |
+|------------|---------------------------------------------------|-------------------|
+| 23/3       | Seminar                                           |                   |
 | 29/3       | Read article/Project Planning                     |                   |
-| 31/3       | Finalise project plan/start assembly(1.1,1.2,1.3) |                   |
+| 31/3       | Finalise project plan/start assembly(1.1,1.2,1.3) | Project plan done |
 | 12/4       | Assembly/annotation(1.4,1.5,1.6)                  |                   |
 | 14-18/4    | RNAseq pre-processing and quality (2.1, 2.2, 2.3) | Assembly, Annotation, Synteny |
 | 20-25/4    | Mapping and aligning (2.4)                        |                  |
 | 26/4       |                                                   |                  |
-| 27/4-1/5   | Read counting (2.5) and diff. expr. analysis (2.6)| Comparative genomics |
+| 27/4-1/5   | Diff. expr. analysis (2.5)                        | Comparative genomics |
 | 2/5        | Compulsory lab                                    | Compulsory lab   |
-| 3-10/5     | Differential expression analysis (2.6)            | RNA mapping      |
+| 3-10/5     | Differential expression analysis (2.5)            | RNA mapping      |
 | 11/5       |                                                   |                  |
 | 12-15/5    | Finish github and prepare presentation            | Submit to Studium|
 | 23/5       | Oral Presentation                                 | Project finished |
