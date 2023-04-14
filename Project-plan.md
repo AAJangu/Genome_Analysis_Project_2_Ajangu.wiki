@@ -19,16 +19,16 @@ This analysis will be based on the paired reads from RNAseq data (obtained with 
 ## 1. _De novo_ genome assembly and annotation
 
 _Table 1: Analysis of PacBio DNA raw reads_
-| Analysis          | Software     | Expected running time       |
-|-------------------|--------------|------------------------------|
-| 1.1 Genome assembly | Canu         | ~ 11.5h (2 cores)            |
-| 1.2 Assembly evaluation | Quast     | < 15min (1 core)             |
-| 1.3 Assembly evaluation | MUMmerplot | < 5min (1 core)              |
-| 1.4 Annotation      | Prokka       | < 5min (2 cores)             |
+| Analysis            | Software     | Expected running time       |
+|---------------------|--------------|-----------------------------|
+| 1.1 Genome assembly | Canu         | ~ 11.5h (2 cores)           |
+| 1.2 Assembly evaluation | Quast     | < 15min (1 core)           |
+| 1.3 Assembly evaluation | MUMmerplot | < 5min (1 core)           |
+| 1.4 Annotation      | Prokka       | < 5min (2 cores)            |
 | 1.5 Extra credit: Annotation      | eggNOGmapper | ~ 1h (HMM algorithm)         |
 | 1.6 Synteny comparison* | blastn*    | -                            |
 
-*Artemis Comparison Tool, Circoletto or Satsuma might be used instead \
+*Artemis Comparison Tool might be used with blastn \
  \
 ** Extra analysis might be done with the availability of time, including: \
 ● Assembly refinement and comparison with other software \
@@ -42,12 +42,14 @@ the published paper
 ## 2. Differential expression analysis
 _Table 2: Analysis of Illumina transcriptome raw reads_
 | Analysis                              | Software                | Expected running time                 |
-|---------------------------------------|-------------------------|----------------------------------------|
-| 2.1 Reads pre-processing              | Trimmomatic             | ~ 15min per file, (2 cores)           |
-| 2.2 Assembly evaluation               | Quast                   | ~ 15min (1 core)                      |
-| 2.3 Extra credit: Assembly evaluation | MUMmerplot              | ~ 5min (1 core)                       |
-| 2.4 Mapping and aligning to assembly  | BWA                     | ~ 5h (2 cores)                        |
-| 2.5 Differential expression analysis  | HTSeq                   | ~ 8h                                  |
+|---------------------------------------|-------------------------|---------------------------------------|
+| 2.1 Quality check 1                   | FastQC                  |                                       |
+| 2.2 Reads pre-processing              | Trimmomatic             | ~ 15min per file, (2 cores)           |
+| 2.3 Quality check 2 and comparison    | FastQC                  |                                       |
+| 2.5 Extra credit: Assembly evaluation | MUMmerplot              | ~ 5min (1 core)                       |
+| 2.6 Aligning to assembly              | BWA                     | ~ 5h (2 cores)                        |
+| 2.7 Read counting                     | HTSeq                   | ~ 8h                                  |
+| 2.7 Differential expression analysis  | Deseq 2 (R library)     | ~ 8h                                  |
 
 # Data management
 _Table 3: Data management table featuring the data, its type, source as a link and size in GB_
@@ -58,7 +60,7 @@ _Table 3: Data management table featuring the data, its type, source as a link a
 
 # Data Organiation
 
-The initial unprocessed data is stored in the UPPMAX project directory with all the large files produced by the analyses. Meanwhile, the smaller outputs like log files, code, etc. are available on this GitHub repository, which is cloned both at UPPMAX and on my local computer. Tree structure below illustrates that each analysis will be assigned a unique numerical code that is referenced in all related files.
+The initial unprocessed data is stored via a soft link in the UPPMAX project directory with all the large files produced by the analyses. Meanwhile, the smaller outputs like log files, code, etc. are available on this GitHub repository, which is cloned both at UPPMAX and on my local computer. Tree structure below illustrates that each analysis will be assigned a unique numerical code that is referenced in all related files.
 
 * Project_files 
     * analysis
