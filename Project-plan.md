@@ -46,9 +46,9 @@ _Table 2: Analysis of Illumina transcriptome raw reads_
 | 2.1 Quality check 1                   | FastQC                  |                                       |
 | 2.2 Reads pre-processing              | Trimmomatic             | ~ 15min per file, (2 cores)           |
 | 2.3 Quality check 2 and comparison    | FastQC                  |                                       |
-| 2.5 Extra credit: Assembly evaluation | MUMmerplot              | ~ 5min (1 core)                       |
-| 2.6 Aligning to assembly              | BWA                     | ~ 5h (2 cores)                        |
-| 2.7 Read counting                     | HTSeq                   | ~ 8h                                  |
+| 2.4 Extra credit: Assembly evaluation | MUMmerplot              | ~ 5min (1 core)                       |
+| 2.5 Aligning to assembly              | BWA                     | ~ 5h (2 cores)                        |
+| 2.6 Read counting                     | HTSeq                   | ~ 8h                                  |
 | 2.7 Differential expression analysis  | Deseq 2 (R library)     | ~ 8h                                  |
 
 # Data management
@@ -86,12 +86,12 @@ _Table 4: Initial timetable for the tasks performed in the project (as of 29/03/
 | 29/3       | Read article/Project Planning                     |                   |
 | 31/3       | Finalise project plan/start assembly(1.1,1.2,1.3) | Project plan done |
 | 12/4       | Assembly/annotation(1.4,1.5,1.6)                  |                   |
-| 14-18/4    | RNAseq pre-processing and quality (2.1, 2.2, 2.3) | Assembly, Annotation, Synteny |
-| 20-25/4    | Mapping and aligning (2.4)                        |                  |
+| 14-18/4    | RNAseq pre-processing and quality (2.1, 2.2, 2.3, 2.4) | Assembly, Annotation, Synteny |
+| 20-25/4    | Aligning (2.5)                                    |                  |
 | 26/4       |                                                   |                  |
 | 27/4-1/5   | Diff. expr. analysis (2.5)                        | Comparative genomics |
 | 2/5        | Compulsory lab                                    | Compulsory lab   |
-| 3-10/5     | Differential expression analysis (2.5)            | RNA mapping      |
+| 3-10/5     | Read counting and Differential expression analysis (2.5)            | RNA mapping      |
 | 11/5       |                                                   |                  |
 | 12-15/5    | Finish github and prepare presentation            | Submit to Studium|
 | 23/5       | Oral Presentation                                 | Project finished |
