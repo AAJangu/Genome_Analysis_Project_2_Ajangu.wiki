@@ -73,7 +73,28 @@ Blue lines show the inversion of genes in the species, which forms the majority 
 
 # 5. RNA quality assessment
 
-After the genome analysis where the genes were identified and synteny comparison, differential expression analysis is needed to further understand how the organism survives in extreme conditions. To analyse how the organism usus its system
+After the genome analysis where the genes were identified and synteny comparison, differential expression analysis is needed to further understand how the organism survives in extreme conditions. To analyse the difference in gene expression levels in different growth environments, Cristel _et al._ conducted growth experiments on Fe2+ containing continuous cultures and cultures grown on CuFeS2 to mimic the biomining environment. \
+The RNA reads used in this project are available in the paper. 
+
+Since the first step of the analysis here is to remove the Illumina adapters from the reads, Trimmomatic software could be used for it. Trimmed reads are already produced and provided by the paper, so further analysis is carried out of these reads.
+
+The command used for Trimmomatic (show of knowledge): \
+`trimmomatic PE $rna/ERR2036629_1.fastq.gz $rna/ERR2036629_2.fastq.gz $rna/ERR2036630_1.fastq.gz $rna/ERR2036630_2.fastq.gz \
+$rna/ERR2036631_1.fastq.gz $rna/ERR2036631_2.fastq.gz $rna/ERR2036632_1.fastq.gz $rna/ERR2036632_2.fastq.gz \
+$rna/ERR2036633_1.fastq.gz $rna/ERR2036633_2.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36` \
+
+_PE_: specifies that the input files are pair-end reads \
+_$rna/ERR2036629_1.fastq.gz $rna/ERR2036629_2.fastq.gz_: first pair of forward and reverse strand reads \
+_ILLUMINACLIP:TruSeq3-PE.fa:2:30:10_: specifies adapter sequences to be removed from the reads using adapter trimming. TruSeq3-PE.fa refers to the adapter file containing the sequences. 2:30:10 represents the settings for mismatch, palindrome clip threshold, and simple clip threshold, respectively. \
+_LEADING:3_: trims bases from the beginning of a read if the quality drops below the specified threshold (3 in this case). It removes low-quality bases from the leading end. \
+_TRAILING:3_: Trims bases from the end of a read if the quality drops below the specified threshold \
+_MINLEN:36_: Discards reads that are shorter than the specified length (36 in this case) \
+
+After trimming, the quality needs to be assessed again. That is done by using FastQC software.
+
+The command used for FastQC: \
+
+`fastqc -o /domus/h1/alaj6940/Genome_Analysis_Project_2_Ajangu/Analysis/02_rna_processing/ -t 10 /domus/h1/alaj6940/Genome_Analysis_Project_2_Ajangu/Data/2_Christel_2017/RNA_trimmed_reads/*` \
 
 
 
