@@ -56,7 +56,7 @@ CRISPR: 1 \
 gene: 2675 \
 rRNA: 6 \
 tRNA: 48 \
-tmRNA: 1 \
+tmRNA: 1 
 
 This shows that 2675 genes were identified in total out of which 2620 are CDS, coding for protein, and the rest are are rRNA, tRNA and tmRNA as listed. The difference with the article where they had 2541 genes with 2486 coding sequences may come from different Prokka parameters and due to newer versions of the software used. \
 
