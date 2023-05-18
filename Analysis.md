@@ -12,7 +12,7 @@ The command used for Canu: \
 -_d_ sets the directory for output files \
 -_genomeSize_ is obtained from the paper (2.41 million bases) \
 -_pacbio_ sets the sequencing type \
--_useGrid_ is set to false so that only one node would be used in computing \
+-_useGrid_ is set to false so that only one node would be used in computing 
 
 * [Canu code](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/blob/main/Code/01_Canu_codes/01_assembly_canu_DNA_raw_data.sh)
 
@@ -25,7 +25,7 @@ The command used for Quast: \
 -_o_ sets the output directory \
 -_R_ sets the reference genome file 
 
-* [Quast code](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/blob/main/Code/01_Quast_codes/01_quast_qcontrol.sh) 
+* [Quast code](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/blob/main/Code/01_Quast_codes/01_quast_qcontrol.s) 
 
 Here are the results from Quast: \
 ![image](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/assets/74135842/e3835292-d498-469b-a414-b6ec240aba5e) \
@@ -44,7 +44,7 @@ The command used for Prokka: \
 --_outdir_ sets the output files directory \
 --_force_ overwrites existing output files from the output directory \
 --_prefix_ sets the prefix of the output files \
---_addgenes_ to include predicted genes in the annotation output \
+--_addgenes_ to include predicted genes in the annotation output 
 
 * [Prokka code](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/blob/main/Code/01_Prokka_codes/01_prokka.sh)
 
@@ -60,7 +60,7 @@ tmRNA: 1
 
 This shows that 2675 genes were identified in total out of which 2620 are CDS, coding for protein, and the rest are are rRNA, tRNA and tmRNA as listed. The difference with the article where they had 2541 genes with 2486 coding sequences may come from different Prokka parameters and due to newer versions of the software used. \
 
-This was further validated using EggNOG-mapper's [online server](http://eggnog-mapper.embl.de/) where the Prokka output data was used (.gff file containing all the proteins in the nucleotide format). EggNOG-mapper provided a .csv file with descriptions of the genes. They match in majority of cases, some genes were excluded that were deemed to be hypothetical proteins by Prokka. \
+This was further validated using EggNOG-mapper's [online server](http://eggnog-mapper.embl.de/) where the Prokka output data was used (.gff file containing all the proteins in the nucleotide format). EggNOG-mapper provided a .csv file with descriptions of the genes. They match in majority of cases, some genes were excluded that were deemed to be hypothetical proteins by Prokka. 
 
 # 4. Synteny comparison
 
@@ -81,20 +81,119 @@ Since the first step of the analysis here is to remove the Illumina adapters fro
 The command used for Trimmomatic (show of knowledge): \
 `trimmomatic PE $rna/ERR2036629_1.fastq.gz $rna/ERR2036629_2.fastq.gz $rna/ERR2036630_1.fastq.gz $rna/ERR2036630_2.fastq.gz \
 $rna/ERR2036631_1.fastq.gz $rna/ERR2036631_2.fastq.gz $rna/ERR2036632_1.fastq.gz $rna/ERR2036632_2.fastq.gz \
-$rna/ERR2036633_1.fastq.gz $rna/ERR2036633_2.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36` \
+$rna/ERR2036633_1.fastq.gz $rna/ERR2036633_2.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36` 
 
 _PE_: specifies that the input files are pair-end reads \
 _$rna/ERR2036629_1.fastq.gz $rna/ERR2036629_2.fastq.gz_: first pair of forward and reverse strand reads \
 _ILLUMINACLIP:TruSeq3-PE.fa:2:30:10_: specifies adapter sequences to be removed from the reads using adapter trimming. TruSeq3-PE.fa refers to the adapter file containing the sequences. 2:30:10 represents the settings for mismatch, palindrome clip threshold, and simple clip threshold, respectively. \
 _LEADING:3_: trims bases from the beginning of a read if the quality drops below the specified threshold (3 in this case). It removes low-quality bases from the leading end. \
 _TRAILING:3_: Trims bases from the end of a read if the quality drops below the specified threshold \
-_MINLEN:36_: Discards reads that are shorter than the specified length (36 in this case) \
+_MINLEN:36_: Discards reads that are shorter than the specified length (36 in this case) 
 
 After trimming, the quality needs to be assessed again. That is done by using FastQC software.
 
-The command used for FastQC: \
+The command used for FastQC: 
 
-`fastqc -o /domus/h1/alaj6940/Genome_Analysis_Project_2_Ajangu/Analysis/02_rna_processing/ -t 10 /domus/h1/alaj6940/Genome_Analysis_Project_2_Ajangu/Data/2_Christel_2017/RNA_trimmed_reads/*` \
+`fastqc -o /domus/h1/alaj6940/Genome_Analysis_Project_2_Ajangu/Analysis/02_rna_processing/ -t 10 /domus/h1/alaj6940/Genome_Analysis_Project_2_Ajangu/Data/2_Christel_2017/RNA_trimmed_reads/*` 
+
+-_o_ sets the output directory \
+-_t_ sets the numbers of cores at work 
+
+*[FastQC](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/blob/main/Code/02_FastQC/02_fastqc_rna_trimmed.sh)
+
+FastQC contains results in HTML format, producing .html files with plots for each read and .zip files. To collect the results, MultiQC is used, which combines the plots to a single plot. Results are shown below: 
+
+![fastqc_per_base_sequence_quality_plot (1)](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/assets/74135842/6d5395ad-7f18-4643-9fb8-6a2afb294898) \
+Figure 3. Mean Quality Scores. Graph shows the phred quality score for the paired end trimmed reads. All the reads have good scores. 
+
+![fastqc_adapter_content_plot](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/assets/74135842/b66a33c9-7470-4ba3-b90c-6016cd3aaf0c) \
+Figure 4. Adapter Content. It shows that most of the adapters have been removed and only a few sequences are present, which can be neglected. 
+
+Trimming has infact provided the necessary quality of reads, and can be used for further analysis. 
+
+# 6. RNA mapping
+
+The trimmed reads are used to map to our genome at hand and count the number of alignment of each gene. Here, BWA tools are used. BWA-MEM algorithm deals best with sequences between 70bp to 1 Mbp in length. 
+
+BWA-MEM requires us to index the genome. The genome used is the one assembled with Canu.
+
+The command for indexing: \
+`bwa index $dna_assembled -p canu_index.fasta` \
+_$dna_assembled_ is the path to the canu .fasta file \
+-_p_ sets the prefix to all the produced files 
+
+BWA produces alignment in .sam or .bam files, which can be sorted with samtools. The sorted alignment then can be used in HTSeq to get the count information of each gene. HTSeq requires .gff (with fasta sequences removed), which us is one of the many output files of Prokka. 
+
+The command for BWA-MEM, Samtools, HTSeq (looped for all the 5 forward-reverse pairs): \
+
+`for i in {29..33}
+do
+bwa mem -t 10 "$index_file" \
+"$rna_tr/ERR20366${i}_P1.trim.fastq.gz" "$rna_tr/ERR20366${i}_P2.trim.fastq.gz" | samtools sort \
+-o "ERR20366${i}.bam" 
+htseq-count -t CDS -i ID -f bam -s no -r pos "ERR20366${i}.bam" "$prokka_gff" > "02_output_ERR20366${i}.txt"
+done` 
+
+-_t_ on BWA-MEM sets the number of threads \
+-_t_ on HTSeq is to count which gene has CDS feature \
+-_i_ format of the identity identifier ## \
+-_s_ makes HTSeq consider reads that map on the either strand, not just the correct one \
+-_f_ sets the format of the input file \
+-_r pos_ tells HTSeq that input file is a sorted .bam file 
+
+| Experiment ID           | File ID     | Culture type    | 
+|-------------------------|-------------|-----------------| 
+| LNU-LXX9-Si00-CnA-P-B7-R1 | ERR2036629 | Continuous      | 
+| LNU-LXX9-Si00-CnA-P-B1-R1 | ERR2036630 | Continuous      | 
+| LNU-LXX-Si00-14B-P-R1    | ERR2036631 | Biomining        | 
+| LNU-LXX-Si00-14C-P-R1    | ERR2036632 | Biomining        | 
+| LNU-LXX9-Si00-CnA-P-B6-R1 | ERR2036633 | Continuous      | 
+
+Table 1. Experiment ID, corresponding RNA reads file ID and culture type for each experiment (5).
+
+The analysis is only conducted for paired trimmed reads, since they contain they are the most high quality and contain the most of the reads. Forward and reverse reads were used in pairs with a for loop in the previous command. 
+
+The results from HTSeq contain a tabulated .txt files (5) for each reads pair, containing genes and their mapping counts. 
+
+# 7. Differential expression analysis
+
+Finally, differential expression analysis is conducted to find the difference in gene expression between the two conditions - continuous culture with Fe2+ and biomining culture with CuFeS2 - in which the bacteria were grown. This analysis is done in R using the output from HTSeq and DESeq2 package. The input for DESeq2 is created with the instructions from this [manual (http://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html). The two input files for DESeq2 are table with conditions made into a vector containing lables of the culture types in the same order as in Table 1 and a count table which both can be seen from the [R script](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/blob/main/Code/02_Deseq2/deseq2.R) used for DESeq2. 
+
+Summary: \
+> out of 2481 with nonzero total read count \
+> adjusted p-value < 0.1 \ 
+> LFC > 0 (up)       : 388, 16% \
+> LFC < 0 (down)     : 380, 15% \
+> outliers [1]       : 0, 0% \
+> low counts [2]     : 0, 0% \
+> (mean count < 7) \
+> [1] see 'cooksCutoff' argument of ?results \
+> [2] see 'independentFiltering' argument of ?results 
+
+It is shown that 768 genes are expressed differentially, which is almost 1/3 of the total genes present in _Leptospirillum ferriphilum_. 
+
+![significant_expression_down_up_biomining_vs_continuous](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/assets/74135842/981a6d4f-843e-4f07-b096-0b41674b3dd2) \
+Figure 4. Volcano plot.
+
+It is centered around 0 which represents our reference aka continuous medium, and everything on the sides represents either downregulated genes on the left with the blue colour or upregulated on the right with the red colour. Both are surprisingly even.
+
+![PCA plot](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/assets/74135842/2d659835-53ad-496e-861c-fcfd724d9453) \
+Figure 5. PCA plot of the two culture experiment. 
+
+PCA plot here shows that growth medium does in fact have an effect as seen here via the groupings, 87% of the variance is covered by PC1 which indicates the difference between the conditions and thus the cultures and 9% by PC2 which might be difference between the samples due to probably environmental reasons to give a guess. 
+
+![heatmap](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/assets/74135842/ed8ee294-dab3-45f7-89b8-b46477b6a601) \
+Figure 6. Heatmap of the 20 significant genes with the most change between the two growth conditions. 
+
+Gene descriptions were taken from the EggNOGmapper's .csv file, which contains all the annotated genes. 
+
+1. This gene is belongs to the small heat shock protein (HSP20) family. It is interesting, perhaps there is something more than just the temperature that triggers that heat shock protein, it is very highly expressed in biomining environment, while either very downregulated or still rather suppressed in continuous compared to biomining \
+3. Gene has oxidoreductase activity, acting on a heme group of donors, oxygen as acceptorthe presents of Fe2+. Here it makes sense that it activates, it's the main way it makes energy.
+
+The last ones are similarly downregulated in both, the last 4 being hypothetical ones entirely.
+
+# 8. Results and discussion
+The aim of this project was to replicate and compare as many results from the paper by _Christel et al_ as possible. There are many similarities between our results and the ones from the paper, but the difference in the analysis and parameters used for would count for changes in the results. 
 
 
 
