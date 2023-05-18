@@ -187,8 +187,8 @@ Figure 6. Heatmap of the 20 significant genes with the most change between the t
 
 Gene descriptions were taken from the EggNOGmapper's .csv file, which contains all the annotated genes. 
 
-1. This gene is belongs to the small heat shock protein (HSP20) family. It is interesting, perhaps there is something more than just the temperature that triggers that heat shock protein, it is very highly expressed in biomining environment, while either very downregulated or still rather suppressed in continuous compared to biomining \
-3. Gene has oxidoreductase activity, acting on a heme group of donors, oxygen as acceptorthe presents of Fe2+. Here it makes sense that it activates, it's the main way it makes energy.
+1) This gene is belongs to the small heat shock protein (HSP20) family. It is interesting, perhaps there is something more than just the temperature that triggers that heat shock protein, it is very highly expressed in biomining environment, while either very downregulated or still rather suppressed in continuous compared to biomining 
+3) Gene has oxidoreductase activity, acting on a heme group of donors, oxygen as acceptorthe presents of Fe2+. Here it makes sense that it activates, it's the main way it makes energy.
 
 The last ones are similarly downregulated in both, the last 4 being hypothetical ones entirely.
 
