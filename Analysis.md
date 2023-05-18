@@ -32,7 +32,7 @@ Here are the results from Quast: \
 Figure 1. Quast report showing an overview of the assembly quality. 
 
 Assembly produced two contigs, which is not ideal but very common. The second contig was very short and probably just added noise. \
-Total alignment length was 2 562 485 which was longer than expected (perhaps there was missinformation about the genome length in previous steps). Misassembly present was casused by not seting the origin of replication, hence the positions don't perfectly match. Indels are very small, indicating that they could be sequencing errors.
+Total alignment length was 2 609 636, with the largest contig being 2 562 485, which was longer than expected (perhaps there was missinformation about the genome length in previous steps). Misassembly present was casused by not seting the origin of replication, hence the positions don't perfectly match. Indels are very small, indicating that they could be sequencing errors.
 
 # 3. Annotation
 
