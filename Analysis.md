@@ -62,6 +62,10 @@ This shows that 2675 genes were identified in total out of which 2620 are CDS, c
 
 This was further validated using EggNOG-mapper's [online server](http://eggnog-mapper.embl.de/) where the Prokka output data was used (.gff file containing all the proteins in the nucleotide format). EggNOG-mapper provided a .csv file with descriptions of the genes. They match in majority of cases, some genes were excluded that were deemed to be hypothetical proteins by Prokka. 
 
+[EggNogmapper .csv file with all the genes and descriptions](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/blob/main/Eggnoggmapper/out_emapper_annotations.xlsx)
+
+All the genes that were mentioned in the papers were also found in this validation file.
+
 # 4. Synteny comparison
 
 Next, the synteny of genes were analysed between 2 L. ferriphilum strains, the one used in the papers and in our project, and _ML-04_, which was already considered complete at the time of the article making. From this it is possible to understand how similarly the organisms have evolved. Full genomes of both organisms was used for the analysis and it was done with ACT (Artemis Comparison Tool) software. Two assembly files, each from the different strains, and a comparison file (tabulated .txt file, which was produced by blastn comparison in online).
@@ -192,8 +196,10 @@ Gene descriptions were taken from the EggNOGmapper's .csv file, which contains a
 
 The last ones are similarly downregulated in both, the last 4 being hypothetical ones entirely.
 
+The genes presented here were not the same ones presented in the paper, but the ones from paper do exist in the annotation validation file produced by EggNogmapper.
+
 # 8. Results and discussion
-The aim of this project was to replicate and compare as many results from the paper by _Christel et al_ as possible. There are many similarities between our results and the ones from the paper, but the difference in the analysis and parameters used for would count for changes in the results. 
+The aim of this project was to replicate and compare as many results from the paper by _Christel et al_ as possible. There are many similarities between our results and the ones from the paper, but the difference in the analysis and parameters used for would count for changes in the results.
 
 
 
