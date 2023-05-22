@@ -161,7 +161,7 @@ The results from HTSeq contain a tabulated .txt files (5) for each reads pair, c
 
 # 7. Differential expression analysis
 
-Finally, differential expression analysis is conducted to find the difference in gene expression between the two conditions - continuous culture with Fe2+ and biomining culture with CuFeS2 - in which the bacteria were grown. This analysis is done in R using the output from HTSeq and DESeq2 package. The input for DESeq2 is created with the instructions from this [manual (http://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html). The two input files for DESeq2 are table with conditions made into a vector containing lables of the culture types in the same order as in Table 1 and a count table which both can be seen from the [R script](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/blob/main/Code/02_Deseq2/deseq2.R) used for DESeq2. 
+Finally, differential expression analysis is conducted to find the difference in gene expression between the two conditions - continuous culture with Fe2+ and biomining culture with CuFeS2 - in which the bacteria were grown. This analysis is done in R using the output from HTSeq and DESeq2 package. The input for DESeq2 is created with the instructions from this [manual](http://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html). The two input files for DESeq2 are table with conditions made into a vector containing lables of the culture types in the same order as in Table 1 and a count table which both can be seen from the [R script](https://github.com/AAJangu/Genome_Analysis_Project_2_Ajangu/blob/main/Code/02_Deseq2/deseq2.R) used for DESeq2. 
 
 Summary: \
 > out of 2481 with nonzero total read count \
